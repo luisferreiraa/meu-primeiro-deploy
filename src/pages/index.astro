@@ -1,16 +1,45 @@
 ---
+const titulo = "Monitor de temperatura";
+const leituras = [
+	{ hora: "10:00", temperatura: 21.5 },
+	{ hora: "11:00", temperatura: 22.1 },
+	{ hora: "12:00", temperatura: 23.5 },
+];
+const ultima = leituras[leituras.length - 1];
 ---
 
-<html lang="en">
+<html lang="pt">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{titulo}</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>{titulo}</h1>
+		<ul>
+			{leituras.map((l) => (
+				<li>
+					{l.hora}: {l.temperatura} ºC
+				</li>
+			))}
+		</ul>
+		<p>
+			Última leitura: <strong id="temp">{ultima.temperatura}</strong> ºC
+		</p>
+		<button id="btn">Simular nova leitura</button>
+
+		<script>
+			const btn = document.getElementById("btn");
+			const temp = document.getElementById("temp");
+
+			if (btn && temp) {
+				btn.addEventListener("click", () => {
+					temp.textContent = (20 + Math.random() * 10).toFixed(1);
+				});
+			}
+		</script>
 	</body>
 </html>
